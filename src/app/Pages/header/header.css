@@ -1,0 +1,45 @@
+.custom-navbar {
+    background: linear-gradient(135deg, #3498db, #6dd5fa);
+    padding: 12px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+}
+
+.nav-link {
+    color: #fff !important;
+    margin-left: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #f1f1f1 !important;
+    transform: translateY(-1px);
+}
+
+/* Search box */
+.search-box {
+    max-width: 400px;
+    width: 100%;
+}
+
+.search-box input {
+    border-radius: 20px 0 0 20px;
+    border: none;
+    padding-left: 15px;
+}
+
+.search-box button {
+    border-radius: 0 20px 20px 0;
+    border: none;
+    background: #2c3e50;
+    color: #fff;
+    padding: 0 16px;
+}
+
+.search-box button:hover {
+    background: #1f2d3d;
+}

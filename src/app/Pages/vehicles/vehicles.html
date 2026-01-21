@@ -1,0 +1,109 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+
+    <!-- ===================== CAR LIST ===================== -->
+    <div class="col-md-8">
+      <div class="card theme-card">
+        <div class="card-header theme-header">
+          <h5 class="mb-0"><i class="fa fa-car"></i> Car List</h5>
+        </div>
+
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Brand</th>
+                  <th>Model</th>
+                  <th>Year</th>
+                  <th>Color</th>
+                  <th>Daily Rate</th>
+                  <th>Reg No</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Toyota</td>
+                  <td>Corolla</td>
+                  <td>2022</td>
+                  <td>White</td>
+                  <td>₹1500</td>
+                  <td>MH12AB1234</td>
+                  <td>
+                    <button class="btn btn-sm btn-primary">
+                      <i class="fa fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger">
+                      <i class="fa fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+                <!-- More rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== CAR FORM ===================== -->
+    <div class="col-md-4">
+      <div class="card theme-card">
+        <div class="card-header theme-header">
+          <h5 class="mb-0"><i class="fa fa-plus-circle"></i> Add / Edit Car</h5>
+        </div>
+
+        <div class="card-body">
+          <form>
+
+            <div class="mb-3">
+              <label class="form-label">Brand</label>
+              <input type="text" class="form-control" placeholder="Enter brand">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Model</label>
+              <input type="text" class="form-control" placeholder="Enter model">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Year</label>
+              <input type="number" class="form-control" placeholder="Enter year">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Color</label>
+              <input type="text" class="form-control" placeholder="Enter color">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Daily Rate</label>
+              <input type="number" class="form-control" placeholder="₹ per day">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Registration No</label>
+              <input type="text" class="form-control" placeholder="MH12AB1234">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Car Image URL</label>
+              <input type="text" class="form-control" placeholder="Image URL">
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-theme">
+                <i class="fa fa-save"></i> Save Car
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
