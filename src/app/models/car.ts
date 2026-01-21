@@ -7,7 +7,7 @@ export class CarModel{
   "dailyRate": 0;
   "carImage": String;
   "regNo": String
-  
+
   constructor(){
     this.carId=0;
     this.brand='';
@@ -18,4 +18,10 @@ export class CarModel{
     this.carImage='';
     this.regNo='';
   }
+}
+
+export interface Car_API_Response{
+    message: String;
+    result: boolean;
+    data: any;
 }
