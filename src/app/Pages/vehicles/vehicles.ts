@@ -1,37 +1,41 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Car_API_Response, CarModel } from '../../models/car';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-
+import { Vehicle } from '../../services/vehicle';
+declare var bootstrap: any;
 @Component({
   selector: 'app-vehicles',
   imports: [FormsModule],
   templateUrl: './vehicles.html',
   styleUrl: './vehicles.css',
 })
+
 export class Vehicles implements OnInit {
   newCarObject: CarModel;
-  http = inject(HttpClient);
   carList: CarModel[] = [];
+
+  private vehicleService = inject(Vehicle);
 
   constructor() {
     this.newCarObject = new CarModel();
   }
   ngOnInit(): void {
-    this.getCallCars();
+    this.loadCars();
   }
-  getCallCars() {
-    this.http.get<Car_API_Response>('https://freeapi.miniprojectideas.com/api/CarRentalApp/GetCars').subscribe((res: Car_API_Response) => {
-      this.carList = res.data;
+
+  loadCars() {
+    this.vehicleService.getCar().subscribe((res: Car_API_Response) => {
+      this.carList = res.data ?? [];
     });
   }
 
   onSaveCar() {
-    this.http.post<Car_API_Response>('https://freeapi.miniprojectideas.com/api/CarRentalApp/CreateNewCar', this.newCarObject).subscribe((res: Car_API_Response) => {
+    this.vehicleService.createCar(this.newCarObject).subscribe((res: Car_API_Response) => {
       if (res.result) {
-        alert('Car Saved Successfully');
-        this.newCarObject = new CarModel();
-        this.getCallCars();
+        alert('Car Created Successfully');
+        this.resetForm();
+        this.loadCars();
+        this.closeModal();
       }
       else {
         alert(res.message);
@@ -39,31 +43,38 @@ export class Vehicles implements OnInit {
     });
   }
   onUpdateCar() {
-    this.http.put<Car_API_Response>('https://freeapi.miniprojectideas.com/api/CarRentalApp/UpdateCar'
-      , this.newCarObject).subscribe((res: Car_API_Response) => {
-        if (res.result) {
-          alert('Car Updated Successfully');
-          this.newCarObject = new CarModel();
-          this.getCallCars();
-        }
-        else {
-          alert(res.message);
-        }
-      });
+    this.vehicleService.updateCar(this.newCarObject).subscribe((res: Car_API_Response) => {
+      if (res.result) {
+        alert('Car Updated Succesfully');
+        this.resetForm();
+        this.loadCars();
+        this.closeModal();
+      }
+      else {
+        alert(res.message);
+      }
+    });
   }
-    onDeleteCarById(id: number) {
-    this.http.delete<Car_API_Response>('https://freeapi.miniprojectideas.com/api/CarRentalApp/DeleteCarbyCarId?carid='+id).subscribe((res: Car_API_Response) => {
-        if (res.result) {
-          alert('Car Deleted Successfully');
-          this.newCarObject = new CarModel();
-          this.getCallCars();
-        }
-        else {
-          alert(res.message);
-        }
-      });
+  onDeleteCarById(id: number) {
+    this.vehicleService.deleteCarById(id).subscribe((res: Car_API_Response)=>{
+      if(res.result){
+        alert('Car Deleted Successfully');
+        this.loadCars();
+      }
+      else{
+        alert(res.message);
+      }
+    });
+  }
+  resetForm(){
+    this.newCarObject = new CarModel();
   }
   onEdit(data: CarModel) {
-    this.newCarObject = data;
+ this.newCarObject = { ...data };
+  }
+
+  closeModal(){
+    const modal = bootstrap.Modal.getInstance(document.getElementById('vehicleModal'));
+    modal.hide();
   }
 }
