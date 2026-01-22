@@ -73,8 +73,11 @@ export class Vehicles implements OnInit {
  this.newCarObject = { ...data };
   }
 
-  closeModal(){
-    const modal = bootstrap.Modal.getInstance(document.getElementById('vehicleModal'));
-    modal.hide();
+ closeModal() {
+    const modalEl = document.getElementById('vehicleModal');
+    if (modalEl) {
+      const modalInstance = bootstrap.Modal.getInstance(modalEl);
+      modalInstance?.hide();
+    }
   }
 }
