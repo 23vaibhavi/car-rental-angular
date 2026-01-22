@@ -2,10 +2,13 @@
     <div class="row">
 
         <!-- ===================== CAR LIST ===================== -->
-        <div class="col-md-8">
+        <div class="col-12">
             <div class="card theme-card">
-                <div class="card-header theme-header">
+                <div class="card-header d-flex justify-content-between align-items-center theme-header">
                     <h5 class="mb-0"><i class="fa fa-car"></i> Car List</h5>
+                    <button class="btn btn-theme btn-sm" data-bs-toggle="modal" data-bs-target="#vehiclesModal">
+                        <i class="fa fa-plus-circle"></i> Add Vehicle
+                    </button>
                 </div>
 
                 <div class="card-body">
@@ -34,10 +37,13 @@
                                     <td>{{item.dailyRate}}</td>
                                     <td>{{item.regNo}}</td>
                                     <td>
-                                        <button class="btn btn-sm btn-warning me-1" title="Edit Vehicle" (click)="onEdit(item)">
+                                        <button class="btn btn-sm btn-warning me-1" title="Edit Vehicle"
+                                            (click)="onEdit(item)" data-bs-toggle="modal"
+                                            data-bs-target="#vehiclesModal">
                                             <i class="fa fa-pencil"></i>
                                         </button>
-                                        <button class="btn btn-sm btn-danger" title="Delete Vehicle" (click)="onDeleteCarById(item.carId)">
+                                        <button class="btn btn-sm btn-danger" title="Delete Vehicle"
+                                            (click)="onDeleteCarById(item.carId)">
                                             <i class="fa fa-trash"></i>
                                         </button>
                                     </td>
@@ -51,7 +57,82 @@
         </div>
 
         <!-- ===================== CAR FORM ===================== -->
-        <div class="col-md-4">
+        <div class="modal fade" id="vehiclesModal" tabindex="-1" aria-labelledby="vehicleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content theme-card">
+                    <div class="modal-header theme-header">
+                        <h5 class="modal-title" id="vehicleModalLabel"><i class="fa fa-plus-circle"></i>Add Vehicle</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Brand</label>
+                                    <input type="text" [(ngModel)]="newCarObject.brand" name="brand"
+                                        class="form-control" placeholder="Enter brand">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Model</label>
+                                    <input type="text" [(ngModel)]="newCarObject.model" name="model"
+                                        class="form-control" placeholder="Enter model">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Year</label>
+                                    <input type="number" [(ngModel)]="newCarObject.year" name="year"
+                                        class="form-control" placeholder="Enter year">
+                                </div>
+                                <div class=" col-md-6 mb-3">
+                                    <label class="form-label">Color</label>
+                                    <input type="text" [(ngModel)]="newCarObject.color" name="color"
+                                        class="form-control" placeholder="Enter color">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Daily Rate</label>
+                                    <input type="number" [(ngModel)]="newCarObject.dailyRate" name="dailyRate"
+                                        class="form-control" placeholder="₹ per day">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Registration No</label>
+                                    <input type="text" [(ngModel)]="newCarObject.regNo" name="regNo"
+                                        class="form-control" placeholder="MH12AB1234">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Car Image URL</label>
+                                    <input type="text" [(ngModel)]="newCarObject.carImage" name="carImage"
+                                        class="form-control" placeholder="Image URL">
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                @if (newCarObject.carId==0) {
+                                <button type="button" (click)="onSaveCar()" class="btn btn-theme">
+                                    <i class="fa fa-save"></i> Save Car
+                                </button>
+                                }@else{
+                                <button type="button" (click)="onUpdateCar()" class="btn btn-warning">
+                                    <i class="fa fa-save"></i> Update Car
+                                </button>
+                                }
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- <div class="col-md-4">
             <div class="card theme-card">
                 <div class="card-header theme-header">
                     <h5 class="mb-0"><i class="fa fa-plus-circle"></i> Add / Edit Car</h5>
@@ -117,7 +198,7 @@
                     </form>
                 </div>
             </div>
-        </div>
+        </div> -->
 
     </div>
 </div>
