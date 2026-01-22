@@ -51,6 +51,18 @@ export class Vehicles implements OnInit {
         }
       });
   }
+    onDeleteCarById(id: number) {
+    this.http.delete<Car_API_Response>('https://freeapi.miniprojectideas.com/api/CarRentalApp/DeleteCarbyCarId?carid='+id).subscribe((res: Car_API_Response) => {
+        if (res.result) {
+          alert('Car Deleted Successfully');
+          this.newCarObject = new CarModel();
+          this.getCallCars();
+        }
+        else {
+          alert(res.message);
+        }
+      });
+  }
   onEdit(data: CarModel) {
     this.newCarObject = data;
   }

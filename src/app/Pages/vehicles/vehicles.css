@@ -44,3 +44,24 @@
 .form-label {
     font-weight: 500;
 }
+.btn-sm i {
+  font-size: 0.9rem; /* make icon smaller for table buttons */
+}
+
+.btn-warning {
+  background: #f0ad4e; /* orange for edit */
+  border: none;
+}
+
+.btn-warning:hover {
+  background: #ec971f;
+}
+
+.btn-danger {
+  background: #d9534f; /* red for delete */
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #c9302c;
+}

@@ -1,1 +1,139 @@
-<p>booking works!</p>
+<div class="container-fluid mt-4">
+    <div class="row">
+
+        <!-- ===================== BOOKING LIST ===================== -->
+        <div class="col-12">
+            <div class="card theme-card">
+                <div class="card-header d-flex justify-content-between align-items-center theme-header">
+                    <h5 class="mb-0"><i class="fa fa-calendar"></i> Booking List</h5>
+                    <!-- Add Booking Button -->
+                    <button class="btn btn-theme btn-sm" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                        <i class="fa fa-plus-circle"></i> Add Booking
+                    </button>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Customer</th>
+                                    <th>City</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Car ID</th>
+                                    <th>Booking ID</th>
+                                    <th>Booking Date</th>
+                                    <th>Discount</th>
+                                    <th>Total Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>
+                                        <!-- Edit button -->
+                                        <button class="btn btn-sm btn-warning me-1" title="Edit Booking"
+                                            data-bs-toggle="modal" data-bs-target="#bookingModal">
+                                            <i class="fa fa-pencil"></i>
+                                        </button>
+
+                                        <!-- Delete button -->
+                                        <button class="btn btn-sm btn-danger" title="Delete Booking">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ===================== BOOKING MODAL ===================== -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content theme-card">
+
+            <div class="modal-header theme-header">
+                <h5 class="modal-title" id="bookingModalLabel"><i class="fa fa-plus-circle"></i> Add Booking</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" placeholder="Enter customer name"
+                                name="CustomerName">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" placeholder="Enter city" name="CustomerCity">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Mobile No</label>
+                            <input type="text" class="form-control" placeholder="Enter mobile number" name="MobileNo">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="Enter email" name="Email">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Car ID</label>
+                            <input type="number" class="form-control" placeholder="Enter Car ID" name="CarId">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Booking Date</label>
+                            <input type="date" class="form-control" name="BookingDate">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Discount</label>
+                            <input type="number" class="form-control" placeholder="Enter discount" name="Discount">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Total Amount</label>
+                            <input type="number" class="form-control" placeholder="Total Bill" name="TotalBillAmount">
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-theme" data-bs-dismiss="modal">
+                    <i class="fa fa-save"></i> Save Booking
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
